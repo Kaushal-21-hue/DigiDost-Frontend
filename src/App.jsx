@@ -34,23 +34,13 @@ function DigiDost() {
         return <DigiDostHomepage setCurrentPage={setCurrentPage} />;
     }
   };
-
   return (
-    <div className="min-h-screen bg-gray-50">
-      <Navigation currentPage={currentPage} setCurrentPage={setCurrentPage} />
-
-      <main className="max-w-7xl mx-auto p-4 md:p-6 lg:p-8">
-        {renderContent()}
-      </main>
-
-      {/* Notification */}
-      {notification && (
-        <div className="fixed top-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50">
-          <div className="flex items-center space-x-2">
-            <CheckCircle size={20} />
-            <span>{notification}</span>
-          </div>
-        </div>
-      )}
+    <div>
+      <Navigation setCurrentPage={setCurrentPage} />
+      {renderContent()}
+      {notification && <div>{notification}</div>}
+    </div>
+  );
+}
 
 export default DigiDost;
