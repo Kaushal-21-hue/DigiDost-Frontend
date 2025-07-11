@@ -1,13 +1,3 @@
-//import React from 'react';
-//import Navigation from './components/Navigation';
-//import HomePage from './components/HomePage';
-// import BillPaymentsPage from './components/BillPaymentsPage';
-// import PensionStatusPage from './components/PensionStatusPage';
-// import DoctorBookingsPage from './components/DoctorBookingsPage';
-// import VoiceCommandsPage from './components/VoiceCommandsPage';
-// import LanguageSettingsPage from './components/LanguageSettingsPage';
-// import { CheckCircle, Mic } from 'react-feather';
-
 import React, { useState } from 'react';
 import Navigation from './components/Navigation';
 import DigiDostHomepage from './components/DigiDostHomepage';
@@ -29,7 +19,7 @@ function DigiDost() {
   const renderContent = () => {
     switch (currentPage) {
       case 'home':
-        return <DigiDostHomepage />;
+        return <DigiDostHomepage setCurrentPage={setCurrentPage} />;
       case 'bills':
         return <BillPaymentsPage />;
       case 'pension':
@@ -41,7 +31,7 @@ function DigiDost() {
       case 'language':
         return <LanguageSettingsPage />;
       default:
-        return <DigiDostHomepage />;
+        return <DigiDostHomepage setCurrentPage={setCurrentPage} />;
     }
   };
 
@@ -62,18 +52,5 @@ function DigiDost() {
           </div>
         </div>
       )}
-
-      {/* Voice indicator */}
-      {isListening && (
-        <div className="fixed bottom-4 right-4 bg-red-500 text-white px-6 py-3 rounded-lg shadow-lg z-50">
-          <div className="flex items-center space-x-2">
-            <Mic size={20} />
-            <span>{t.listening}</span>
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
 
 export default DigiDost;

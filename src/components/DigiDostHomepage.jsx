@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Home, CreditCard, DollarSign, Calendar, Mic, Globe, User, Star, Phone, Mail, CheckCircle, Shield, Heart, Users } from 'lucide-react';
 
-const DigiDostHomepage = () => {
+const DigiDostHomepage = ({ setCurrentPage }) => {
   const [activeTab, setActiveTab] = useState('home');
 
   const navigationItems = [
@@ -43,7 +43,6 @@ const DigiDostHomepage = () => {
     {
       icon: Mic,
       title: "Voice Commands",
-      description: "Just speak and DigiDost listens",
       examples: ["Pay my electricity bill", "Check my pension status", "Book appointment with Dr. Sharma"],
       color: "bg-purple-500"
     },
@@ -112,7 +111,7 @@ const DigiDostHomepage = () => {
               <h3 className="text-2xl font-bold text-gray-900 mb-3">Check Pension</h3>
               <p className="text-gray-600 mb-6">Check your pension status - Stay informed about your benefits</p>
               <button
-                onClick={() => handleQuickAction('check-pension')}
+                onClick={() => handleQuickAction('pensionStatus ')}
                 className="bg-green-500 text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-600 transition-colors duration-200"
               >
                 Check Status
