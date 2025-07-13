@@ -1,29 +1,49 @@
-const LanguageSettingsPage = () => (
-  <div className="space-y-6">
-    <div className="bg-white p-6 rounded-xl shadow-lg">
-      <h2 className="text-2xl font-bold text-gray-800 mb-6">{t.languageSettings}</h2>
+import React, { useState } from 'react';
+import { Globe } from 'lucide-react';
 
-      <div className="space-y-4">
-        {languages.map((lang) => (
-          <button
-            key={lang.code}
-            onClick={() => setLanguage(lang.code)}
-            className={`w-full p-4 rounded-lg border-2 text-left transition-colors ${language === lang.code
-                ? 'border-blue-500 bg-blue-50'
-                : 'border-gray-200 hover:border-gray-300'
-              }`}
-          >
-            <div className="flex items-center space-x-4">
-              <span className="text-2xl">{lang.flag}</span>
-              <span className="text-lg font-medium text-gray-800">{lang.name}</span>
-              {language === lang.code && (
-                <CheckCircle className="text-blue-500 ml-auto" size={24} />
-              )}
-            </div>
-          </button>
-        ))}
+const languages = [
+  'English', 'Hindi (हिंदी)', 'Bengali (বাংলা)', 'Marathi (मराठी)',
+  'Tamil (தமிழ்)', 'Telugu (తెలుగు)', 'Gujarati (ગુજરાતી)', 'Kannada (ಕನ್ನಡ)',
+];
+
+const LanguageSettingsPage = () => {
+  const [selectedLanguage, setSelectedLanguage] = useState('English');
+
+  return (
+    <div className="min-h-screen bg-gray-50 py-8 px-4">
+      <div className="max-w-2xl mx-auto">
+        <div className="bg-white rounded-lg shadow-lg overflow-hidden">
+          {/* Header */}
+          <div className="bg-gradient-to-r from-blue-600 to-blue-800 text-white p-6">
+            <h1 className="text-2xl font-bold flex items-center gap-2">
+              <Globe className="w-6 h-6" />
+              Select Language
+            </h1>
+            <p className="text-blue-100 mt-1">
+              Choose your preferred language for the DigiDost app.
+            </p>
+          </div>
+
+          {/* Language Buttons */}
+          <div className="p-6 grid grid-cols-2 sm:grid-cols-2 gap-4">
+            {languages.map((lang, index) => (
+              <button
+                key={index}
+                onClick={() => setSelectedLanguage(lang)}
+                className={`py-2 px-4 rounded font-medium text-center transition-all
+                  ${selectedLanguage === lang
+                    ? 'bg-blue-100 text-blue-800 border-2 border-blue-600 ring-1 ring-blue-300'
+                    : 'bg-gray-100 text-gray-800 hover:bg-blue-50'
+                  }`}
+              >
+                {lang}
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
     </div>
-  </div>
-);
+  );
+};
+
 export default LanguageSettingsPage;
