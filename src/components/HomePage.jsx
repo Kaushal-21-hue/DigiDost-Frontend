@@ -119,7 +119,7 @@ const HomePage = ({ setCurrentPage, isListening, startListening }) => {
             className={`flex items-center space-x-3 px-8 py-4 rounded-lg font-semibold transition-colors ${isListening
               ? 'bg-red-500 text-white'
               : 'bg-green-500 hover:bg-green-600 text-white'
-            }`}
+              }`}
           >
             {isListening ? <MicOff size={24} /> : <Mic size={24} />}
             <span>{isListening ? t.stopListening : t.startListening}</span>
