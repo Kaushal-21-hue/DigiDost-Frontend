@@ -1,18 +1,18 @@
 import React, { useState } from 'react';
 import { CreditCard } from 'lucide-react';
 
-const BillPaymentsPage = () => {
+const BillPaymentsPage = ({ t, showNotification }) => {
   const [selectedBill, setSelectedBill] = useState(null);
   const [showPaymentOptions, setShowPaymentOptions] = useState(false);
 
-  const mockBills = [
+  const [mockBills, setMockBills] = useState([
     { id: 1, type: 'Electricity Bill', dueDate: '25 July 2025', amount: '₹1,200' },
     { id: 2, type: 'Water Bill', dueDate: '28 July 2025', amount: '₹450' },
     { id: 3, type: 'Gas Bill', dueDate: '25 July 2025', amount: '₹650' },
     { id: 4, type: 'WiFi Bill', dueDate: '30 July 2025', amount: '₹600' },
     { id: 5, type: 'DTH / Cable TV Bill', dueDate: '27 July 2025', amount: '₹500' },
     { id: 6, type: 'Mobile Recharge Bill', dueDate: '1 Aug 2025', amount: '₹299' }
-  ];
+  ]);
 
   const openPaymentOptions = (bill) => {
     setSelectedBill(bill);
@@ -20,84 +20,92 @@ const BillPaymentsPage = () => {
   };
 
   const handlePaymentMethod = (method) => {
-    alert(`You selected ${method} for ${selectedBill.type} of amount ${selectedBill.amount}`);
+    showNotification(`${t.paymentOf} ${selectedBill.amount} ${t.for} ${selectedBill.type} ${t.via} ${method} ${t.successful}!`, 'success');
+
+    setMockBills(prevBills => prevBills.filter(bill => bill.id !== selectedBill.id));
+
     setShowPaymentOptions(false);
+    setSelectedBill(null);
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 py-8 px-4">
+    <div className="min-h-screen bg-background-light py-8 px-4">
       <div className="max-w-4xl mx-auto">
-        <div className="bg-white rounded-lg shadow-lg overflow-hidden">
+        <div className="senior-card p-0 overflow-hidden"> {/* senior-card with no padding here, padding inside */}
           {/* Header */}
-          <div className="bg-gradient-to-r from-blue-600 to-indigo-700 text-white p-6">
+          <div className="section-header-gradient bg-gradient-to-r from-primary-600 to-accent-blue-700">
             <h1 className="text-2xl font-bold flex items-center gap-2">
               <CreditCard className="w-6 h-6" />
-              Bill Payments
+              {t.billPayments}
             </h1>
-            <p className="text-indigo-100 mt-1">
-              View and pay your upcoming utility bills here.
+            <p className="text-primary-200 mt-1">
+              {t.payBillsMsg}
             </p>
           </div>
 
           {/* Bill List */}
           <div className="p-6 space-y-4">
-            {mockBills.map((bill) => (
-              <div
-                key={bill.id}
-                className="flex justify-between items-center p-4 border rounded-md shadow-sm bg-white hover:bg-gray-50 transition"
-              >
-                <div>
-                  <p className="font-semibold text-gray-800">{bill.type}</p>
-                  <p className="text-sm text-gray-500">Due: {bill.dueDate}</p>
+            {mockBills.length > 0 ? (
+              mockBills.map((bill) => (
+                <div
+                  key={bill.id}
+                  className="flex justify-between items-center p-4 border border-border-light rounded-md shadow-sm bg-background-offwhite hover:bg-primary-50 transition senior-card-inner"
+                >
+                  <div>
+                    <p className="font-semibold text-text-dark">{bill.type}</p>
+                    <p className="text-sm text-text-medium">{t.dueDate}: {bill.dueDate}</p>
+                  </div>
+                  <div className="text-right">
+                    <p className="text-2xl font-bold text-accent-red-600">{bill.amount}</p>
+                    <button
+                      onClick={() => openPaymentOptions(bill)}
+                      className="mt-2 bg-accent-blue-600 hover:bg-accent-blue-700 text-white px-4 py-2 rounded-lg text-base font-semibold transition senior-button-sm"
+                    >
+                      {t.payNow}
+                    </button>
+                  </div>
                 </div>
-                <div className="text-right">
-                  <p className="text-lg font-bold text-red-600">{bill.amount}</p>
-                  <button
-                    onClick={() => openPaymentOptions(bill)}
-                    className="mt-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-1 rounded"
-                  >
-                    Pay Now
-                  </button>
-                </div>
-              </div>
-            ))}
+              ))
+            ) : (
+              <p className="text-center text-text-medium text-lg py-8">{t.noUpcomingBills}</p>
+            )}
           </div>
         </div>
       </div>
 
       {/* Payment Options Modal */}
       {showPaymentOptions && selectedBill && (
-        <div className="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50">
-          <div className="bg-white p-6 rounded-lg shadow-xl w-80">
-            <h2 className="text-lg font-bold mb-2">Select Payment Method</h2>
-            <p className="text-sm mb-4 text-gray-600">
-              For: <span className="font-medium">{selectedBill.type}</span><br />
-              Amount: <span className="font-semibold text-red-600">{selectedBill.amount}</span>
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+          <div className="bg-background-offwhite p-8 rounded-xl shadow-2xl w-96 glass-effect"> {/* Larger, glass effect modal */}
+            <h2 className="text-2xl font-bold mb-4 text-text-dark">{t.selectPaymentMethod}</h2>
+            <p className="text-base mb-6 text-text-medium">
+              {t.for}: <span className="font-medium text-text-dark">{selectedBill.type}</span><br />
+              {t.amount}: <span className="font-semibold text-accent-red-600">{selectedBill.amount}</span>
             </p>
-            <div className="space-y-2">
+            <div className="space-y-4">
               <button
                 onClick={() => handlePaymentMethod('UPI')}
-                className="w-full bg-green-500 hover:bg-green-600 text-white py-2 rounded"
+                className="w-full bg-accent-green-600 hover:bg-accent-green-700 text-white senior-button"
               >
                 UPI
               </button>
               <button
                 onClick={() => handlePaymentMethod('Debit/Credit Card')}
-                className="w-full bg-blue-500 hover:bg-blue-600 text-white py-2 rounded"
+                className="w-full bg-accent-blue-600 hover:bg-accent-blue-700 text-white senior-button"
               >
-                Debit / Credit Card
+                {t.debitCreditCard}
               </button>
               <button
                 onClick={() => handlePaymentMethod('Net Banking')}
-                className="w-full bg-purple-500 hover:bg-purple-600 text-white py-2 rounded"
+                className="w-full bg-primary-600 hover:bg-primary-700 text-white senior-button"
               >
-                Net Banking
+                {t.netBanking}
               </button>
               <button
                 onClick={() => setShowPaymentOptions(false)}
-                className="w-full mt-2 text-sm text-gray-500 underline"
+                className="w-full mt-4 text-lg text-text-light hover:text-text-dark font-medium underline transition-colors"
               >
-                Cancel
+                {t.cancel}
               </button>
             </div>
           </div>

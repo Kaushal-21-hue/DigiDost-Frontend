@@ -3,30 +3,190 @@
 @tailwind utilities;
 
 @layer base {
-  * {
-    @apply border-border;
+  :root {
+    /* Define a more attractive and accessible color palette */
+    --color-primary-50: #e0f2f7;
+    /* Light Blue for backgrounds */
+    --color-primary-100: #b3e0ed;
+    --color-primary-200: #80cbe0;
+    --color-primary-300: #4db7d3;
+    --color-primary-400: #26a5c9;
+    --color-primary-500: #0094be;
+    /* Main Brand Blue */
+    --color-primary-600: #0081a7;
+    --color-primary-700: #006e90;
+    --color-primary-800: #005b78;
+    --color-primary-900: #004761;
+
+    --color-accent-blue-50: #e3f2fd;
+    --color-accent-blue-100: #bbdefb;
+    --color-accent-blue-200: #90caf9;
+    --color-accent-blue-300: #64b5f6;
+    --color-accent-blue-400: #42a5f5;
+    --color-accent-blue-500: #2196f3;
+    /* For general blue buttons/elements */
+    --color-accent-blue-600: #1e88e5;
+    --color-accent-blue-700: #1976d2;
+    --color-accent-blue-800: #1565c0;
+    --color-accent-blue-900: #0d47a1;
+
+    --color-accent-green-50: #e8f5e9;
+    --color-accent-green-100: #c8e6c9;
+    --color-accent-green-200: #a5d6a7;
+    --color-accent-green-300: #81c784;
+    --color-accent-green-400: #66bb6a;
+    --color-accent-green-500: #4caf50;
+    /* For success/positive actions */
+    --color-accent-green-600: #43a047;
+    --color-accent-green-700: #388e3c;
+    --color-accent-green-800: #2e7d32;
+    --color-accent-green-900: #1b5e20;
+
+    --color-accent-red-50: #ffebee;
+    --color-accent-red-100: #ffcdd2;
+    --color-accent-red-200: #ef9a9a;
+    --color-accent-red-300: #e57373;
+    --color-accent-red-400: #ef5350;
+    --color-accent-red-500: #f44336;
+    /* For warnings/danger/primary calls to action (like pay now) */
+    --color-accent-red-600: #e53935;
+    --color-accent-red-700: #d32f2f;
+    --color-accent-red-800: #c62828;
+    --color-accent-red-900: #b71c1c;
+
+    --color-text-dark: #333d47;
+    /* Dark charcoal for main text */
+    --color-text-medium: #5a6470;
+    /* Medium gray for secondary text */
+    --color-text-light: #7b858e;
+    /* Light gray for subtle text */
+    --color-border-light: #d1d5db;
+    /* Light gray for borders */
+    --color-background-light: #f8f9fa;
+    /* Very light background */
+    --color-background-offwhite: #ffffff;
+    /* Pure white */
+
+    /* Tailwind mapping */
+    --tw-bg-primary: var(--color-primary-500);
+    --tw-text-primary: var(--color-primary-500);
+    --tw-border-primary: var(--color-primary-500);
+
+    --tw-bg-accent-blue: var(--color-accent-blue-500);
+    --tw-text-accent-blue: var(--color-accent-blue-500);
+    --tw-border-accent-blue: var(--color-accent-blue-500);
+
+    --tw-bg-accent-green: var(--color-accent-green-500);
+    --tw-text-accent-green: var(--color-accent-green-500);
+    --tw-border-accent-green: var(--color-accent-green-500);
+
+    --tw-bg-accent-red: var(--color-accent-red-500);
+    --tw-text-accent-red: var(--color-accent-red-500);
+    --tw-border-accent-red: var(--color-accent-red-500);
+
+    /* Body background and text color */
+    @apply bg-background-light text-text-dark;
+    font-family: 'Open Sans', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    font-feature-settings: "rlig" 1, "calt" 1;
   }
 
   body {
-    @apply bg-background text-foreground;
-    font-feature-settings: "rlig" 1, "calt" 1;
+    @apply bg-background-light text-text-dark;
   }
 }
 
-/* Custom styles for seniors */
+/* Custom styles for seniors - adjusted for new palette */
 @layer components {
   .senior-button {
-    @apply px-6 py-4 text-lg font-medium rounded-lg transition-colors;
-    min-height: 3rem;
-    min-width: 8rem;
+    @apply px-6 py-4 text-lg font-semibold rounded-lg transition-all duration-300 ease-in-out transform hover:scale-105 active:scale-95 shadow-md;
+    min-height: 3.5rem;
+    /* Increased min-height for easier tapping */
+    min-width: 9rem;
+    /* Increased min-width */
+    letter-spacing: 0.025em;
+    /* Slightly wider letter spacing for readability */
   }
 
   .senior-input {
-    @apply text-lg p-4 border-2 rounded-lg;
-    min-height: 3.5rem;
+    @apply text-xl p-4 border-2 border-border-light rounded-lg focus:ring-2 focus:ring-accent-blue-300 focus:border-transparent transition-all duration-200;
+    min-height: 4rem;
+    /* Larger input field */
+    color: var(--color-text-dark);
+    /* Ensure dark text */
   }
 
   .senior-card {
-    @apply bg-white p-6 rounded-xl shadow-lg border-2 border-gray-100;
+    @apply bg-background-offwhite p-8 rounded-2xl shadow-lg border border-border-light hover:shadow-xl transition-shadow duration-300 ease-in-out;
   }
+
+  .section-header-gradient {
+    @apply text-white p-6 rounded-t-xl shadow-md;
+    /* This will be dynamic in components */
+  }
+
+  .glass-effect {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+  }
+}
+
+/* Animation for Notification - adjusted for new styling */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 40px);
+    /* Start further down */
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s ease-out forwards;
+  /* Slightly longer animation */
+}
+
+/* Pulse animation for mic button */
+@keyframes pulse-once {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.1);
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-pulse-once {
+  animation: pulse-once 1s ease-in-out;
+}
+
+/* Fade in for sections */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-section {
+  animation: fade-in 0.8s ease-out forwards;
 }

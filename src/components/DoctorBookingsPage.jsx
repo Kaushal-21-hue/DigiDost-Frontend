@@ -7,10 +7,10 @@ const doctors = [
   { id: 3, name: 'Dr. Leela Gupta', specialty: 'Dentist', available: true },
 ];
 
-const DoctorBookingsPage = () => {
+const DoctorBookingsPage = ({ t, showNotification }) => {
   const [selectedDoctor, setSelectedDoctor] = useState(null);
-  const [formData, setFormData] = useState({ name: '', date: '', time: '' });
-  const [confirmation, setConfirmation] = useState(null);
+  const [formData, setFormData] = useState({ patientName: '', date: '', time: '' });
+  const [bookedAppointments, setBookedAppointments] = useState([]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -18,39 +18,48 @@ const DoctorBookingsPage = () => {
   };
 
   const handleBook = () => {
-    if (formData.name && formData.date && formData.time) {
-      setConfirmation({
+    if (formData.patientName && formData.date && formData.time && selectedDoctor) {
+      const newAppointment = {
+        id: Date.now(),
         doctor: selectedDoctor.name,
+        specialty: selectedDoctor.specialty,
         ...formData
-      });
-      setFormData({ name: '', date: '', time: '' });
+      };
+      setBookedAppointments((prev) => [...prev, newAppointment]);
+      showNotification(
+        `${t.appointmentConfirmed}: ${newAppointment.doctor} ${t.on} ${newAppointment.date} ${t.at} ${newAppointment.time}. ${t.thankYou}, ${newAppointment.patientName}!`,
+        'success'
+      );
+      setFormData({ patientName: '', date: '', time: '' });
       setSelectedDoctor(null);
+    } else {
+      showNotification(t.fillAllDetails, 'error');
     }
   };
 
   return (
-    <div className="max-w-5xl mx-auto py-8 px-4">
+    <div className="max-w-5xl mx-auto py-8 px-4 bg-background-light">
       {/* Section Header */}
-      <div className="bg-blue-600 text-white px-6 py-4 rounded-t-md flex items-center gap-2">
+      <div className="section-header-gradient bg-gradient-to-r from-accent-blue-600 to-primary-700"> {/* New gradient */}
         <CalendarHeart className="w-6 h-6" />
-        <h2 className="text-xl font-semibold">Doctor Appointments</h2>
+        <h2 className="text-xl font-semibold">{t.doctorAppointments}</h2>
       </div>
 
       {/* Doctor List */}
-      <div className="bg-white shadow-lg rounded-b-md border border-blue-200 p-6 grid md:grid-cols-3 sm:grid-cols-2 grid-cols-1 gap-6">
+      <div className="senior-card rounded-t-none border-t-0 p-6 grid md:grid-cols-3 sm:grid-cols-2 grid-cols-1 gap-6"> {/* senior-card applied */}
         {doctors.map((doc) => (
-          <div key={doc.id} className="p-4 border rounded-lg shadow-sm hover:shadow-md transition">
-            <h3 className="text-lg font-semibold text-gray-800">{doc.name}</h3>
-            <p className="text-gray-500">{doc.specialty}</p>
-            <p className={`text-sm font-medium ${doc.available ? 'text-green-600' : 'text-red-600'}`}>
-              {doc.available ? 'Available' : 'Not Available'}
+          <div key={doc.id} className="p-4 border border-border-light rounded-lg shadow-sm bg-background-offwhite hover:shadow-md transition"> {/* Refined card styles */}
+            <h3 className="text-lg font-semibold text-text-dark">{doc.name}</h3>
+            <p className="text-text-medium">{doc.specialty}</p>
+            <p className={`text-base font-medium ${doc.available ? 'text-accent-green-600' : 'text-accent-red-600'}`}>
+              {doc.available ? t.available : t.notAvailable}
             </p>
             {doc.available && (
               <button
                 onClick={() => setSelectedDoctor(doc)}
-                className="mt-2 bg-blue-600 text-white py-1.5 px-4 rounded hover:bg-blue-700 text-sm"
+                className="mt-2 bg-accent-blue-600 text-white senior-button px-4 py-2 text-sm hover:bg-accent-blue-700"
               >
-                Book Appointment
+                {t.bookAppointment}
               </button>
             )}
           </div>
@@ -59,57 +68,64 @@ const DoctorBookingsPage = () => {
 
       {/* Appointment Form */}
       {selectedDoctor && (
-        <div className="mt-8 bg-white border border-blue-300 p-6 rounded shadow-md max-w-xl mx-auto">
-          <h3 className="text-xl font-bold mb-4 text-blue-800">
-            Book Appointment with {selectedDoctor.name}
+        <div className="mt-8 senior-card max-w-xl mx-auto"> {/* senior-card applied */}
+          <h3 className="text-2xl font-bold mb-4 text-primary-800">
+            {t.bookAppointmentWith} {selectedDoctor.name}
           </h3>
           <div className="space-y-4">
             <input
               type="text"
-              name="name"
-              value={formData.name}
+              name="patientName"
+              value={formData.patientName}
               onChange={handleChange}
-              placeholder="Your Name"
-              className="w-full p-2 border border-gray-300 rounded"
+              placeholder={t.yourNamePlaceholder}
+              className="senior-input"
             />
             <input
               type="date"
               name="date"
               value={formData.date}
               onChange={handleChange}
-              className="w-full p-2 border border-gray-300 rounded"
+              className="senior-input"
             />
             <input
               type="time"
               name="time"
               value={formData.time}
               onChange={handleChange}
-              className="w-full p-2 border border-gray-300 rounded"
+              className="senior-input"
             />
             <div className="flex gap-4">
               <button
                 onClick={handleBook}
-                className="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700"
+                className="bg-accent-green-600 text-white senior-button hover:bg-accent-green-700"
               >
-                Confirm Booking
+                {t.confirmBooking}
               </button>
               <button
                 onClick={() => setSelectedDoctor(null)}
-                className="bg-gray-400 text-white px-4 py-2 rounded hover:bg-gray-500"
+                className="bg-text-medium text-white senior-button hover:bg-text-dark"
               >
-                Cancel
+                {t.cancel}
               </button>
             </div>
           </div>
         </div>
       )}
 
-      {/* Confirmation */}
-      {confirmation && (
-        <div className="mt-6 p-4 bg-green-100 border-l-4 border-green-600 rounded text-green-800">
-          Appointment confirmed with <strong>{confirmation.doctor}</strong> on{' '}
-          <strong>{confirmation.date}</strong> at <strong>{confirmation.time}</strong>. Thank you,{' '}
-          {confirmation.name}!
+      {/* Booked Appointments List */}
+      {bookedAppointments.length > 0 && (
+        <div className="mt-8 senior-card max-w-xl mx-auto"> {/* senior-card applied */}
+          <h3 className="text-2xl font-bold mb-4 text-primary-800">{t.yourAppointments}</h3>
+          <div className="space-y-4">
+            {bookedAppointments.map((appt) => (
+              <div key={appt.id} className="p-4 border border-border-light rounded-lg bg-primary-50"> {/* Light primary bg */}
+                <p className="font-semibold text-text-dark">{appt.doctor} ({appt.specialty})</p>
+                <p className="text-text-medium">{t.patientName}: {appt.patientName}</p>
+                <p className="text-text-medium">{t.date}: {appt.date} {t.at} {appt.time}</p>
+              </div>
+            ))}
+          </div>
         </div>
       )}
     </div>

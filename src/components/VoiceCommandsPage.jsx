@@ -1,107 +1,54 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { Mic, MicOff, Volume2 } from 'lucide-react';
+import React from 'react';
+import { Mic, MicOff } from 'react-feather';
 
-const VoiceCommandsPage = () => {
-  const [isListening, setIsListening] = useState(false);
-  const [statusMessage, setStatusMessage] = useState('');
-  const [commandResponse, setCommandResponse] = useState('');
-  const recognitionRef = useRef(null);
-
-  // Initialize SpeechRecognition
-  useEffect(() => {
-    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SpeechRecognition) {
-      alert('Speech Recognition is not supported in your browser.');
-      return;
-    }
-
-    const recognition = new SpeechRecognition();
-    recognition.lang = 'en-IN';
-    recognition.interimResults = false;
-    recognition.maxAlternatives = 1;
-
-    recognition.onresult = (event) => {
-      const transcript = event.results[0][0].transcript;
-      handleCommand(transcript);
-    };
-
-    recognition.onerror = (event) => {
-      setStatusMessage('Error: ' + event.error);
-      setIsListening(false);
-    };
-
-    recognition.onend = () => {
-      setIsListening(false);
-    };
-
-    recognitionRef.current = recognition;
-  }, []);
-
-  const handleCommand = (text) => {
-    const command = text.toLowerCase();
-    let response = '';
-
-    if (command.includes('open bill') || command.includes('bill payment')) {
-      response = 'Redirecting to Bill Payments page.';
-    } else if (command.includes('doctor')) {
-      response = 'Opening Doctor Bookings.';
-    } else if (command.includes('pension')) {
-      response = 'Checking Pension Status.';
-    } else {
-      response = `You said: "${text}"`;
-    }
-
-    setCommandResponse(response);
-    setStatusMessage('');
-  };
-
-  const handleVoiceToggle = () => {
-    if (isListening) {
-      recognitionRef.current.stop();
-      setIsListening(false);
-      setStatusMessage('Voice recording stopped.');
-    } else {
-      recognitionRef.current.start();
-      setIsListening(true);
-      setStatusMessage('Listening... Speak now');
-      setCommandResponse('');
-    }
-  };
-
+const VoiceCommandsPage = ({ isListening, startListening, stopListening, transcript, t }) => {
   return (
-    <div className="min-h-screen bg-gray-50 py-8 px-4">
-      <div className="max-w-xl mx-auto">
-        <div className="bg-white rounded-lg shadow-lg overflow-hidden">
-          <div className="bg-gradient-to-r from-indigo-600 to-blue-700 text-white p-6">
-            <Volume2 className="w-6 h-6" />
-            <h1 className="text-2xl font-bold flex items-center gap-2">Voice Commands</h1>
-            <p className="text-blue-100-mt-1">
-              Tap the button below to start or stop listening for voice commands.
+    <div className="min-h-screen bg-background-light py-8 px-4">
+      <div className="max-w-2xl mx-auto">
+        <div className="senior-card p-0 overflow-hidden"> {/* senior-card with no padding here */}
+          {/* Header */}
+          <div className="section-header-gradient bg-gradient-to-r from-accent-blue-600 to-primary-700"> {/* New gradient */}
+            <h1 className="text-2xl font-bold flex items-center gap-2">
+              {isListening ? <MicOff className="w-6 h-6" /> : <Mic className="w-6 h-6" />}
+              {t.voiceCommands}
+            </h1>
+            <p className="text-accent-blue-100 mt-1">
+              {t.voiceCommandPageDescription}
             </p>
           </div>
 
-          <div className="p-6 flex justify-center">
-
+          {/* Content */}
+          <div className="p-6 space-y-4 text-center">
+            <p className="text-lg text-text-dark">
+              {t.currentStatus}: <span className="font-semibold">{isListening ? t.listening : t.notListening}</span>
+            </p>
             <button
-              onClick={handleVoiceToggle}
-              className={`flex items-center gap-3 px-6 py-3 rounded-md text-white font-semibold text-lg shadow transition-all
-              ${isListening ? 'bg-red-600 hover:bg-red-700' : 'bg-green-600 hover:bg-green-700'}`}
+              onClick={isListening ? stopListening : startListening}
+              className={`senior-button
+                ${isListening
+                  ? 'bg-accent-red-600 text-white hover:bg-accent-red-700'
+                  : 'bg-accent-green-600 text-white hover:bg-accent-green-700'
+                }`}
             >
-              {isListening ? <MicOff size={24} /> : <Mic size={24} />}
-              {isListening ? 'Stop Listening' : 'Start Listening'}
+              {isListening ? t.stopListening : t.startListening}
             </button>
 
-            {statusMessage && (
-              <div className="mt-4 p-3 bg-blue-50 text-blue-700 border border-blue-300 rounded-md text-sm">
-                {statusMessage}
-              </div>
-            )}
+            <div className="mt-6 p-4 bg-primary-50 rounded-md border border-primary-100 shadow-sm"> {/* Light primary bg, border */}
+              <h3 className="text-xl font-semibold mb-2 text-text-dark">{t.lastHeard}:</h3>
+              <p className="text-text-medium italic">{transcript || t.nothingHeardYet}</p>
+            </div>
 
-            {commandResponse && (
-              <div className="mt-4 p-3 bg-green-50 text-green-800 border border-green-400 rounded-md text-sm">
-                {commandResponse}
-              </div>
-            )}
+            <div className="mt-8">
+              <h3 className="text-2xl font-bold mb-4 text-text-dark">{t.trySaying}</h3>
+              <ul className="list-disc list-inside text-left mx-auto max-w-md space-y-2 text-text-medium">
+                <li>{t.voiceExample1}</li>
+                <li>{t.voiceExample2}</li>
+                <li>{t.voiceExample3}</li>
+                <li>{t.voiceExample4}</li>
+                <li>{t.voiceExample5}</li>
+                <li>{t.voiceExample6}</li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
