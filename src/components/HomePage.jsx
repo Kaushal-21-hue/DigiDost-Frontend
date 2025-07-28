@@ -1,112 +1,61 @@
-import React from 'react';
-import { CreditCard, DollarSign, Calendar, MicOff, Mic, Globe } from 'react-feather';
-import { translations } from '../utils/translations';
-import { bills, doctors, pensionData } from '../utils/mockData';
+import React, { useState, useEffect } from 'react';
+import { Mic, MicOff, Globe, CreditCard, CalendarDays, MousePointerClick, Settings } from 'lucide-react';
 
-const HomePage = ({ setCurrentPage, isListening, startListening }) => {
-  const t = translations.en;
-  const selectLanguage = t.selectLanguage;
+const HomePage = ({ t, selectLanguage, setCurrentPage }) => {
+  const [isListening, setIsListening] = useState(false);
+  const [zoomLevel, setZoomLevel] = useState(1);
+
+  const startListening = () => {
+    setIsListening(true);
+    // Simulate voice recognition start
+    setTimeout(() => {
+      setIsListening(false);
+    }, 3000);
+  };
+
+  const zoomIn = () => setZoomLevel(prev => Math.min(prev + 0.1, 2));
+  const zoomOut = () => setZoomLevel(prev => Math.max(prev - 0.1, 0.5));
 
   return (
-    <div className="space-y-12">
-      <div className="text-center bg-gradient-to-r from-blue-50 to-green-50 p-12 rounded-2xl">
-        <h2 className="text-4xl font-extrabold text-gray-800 mb-6">{t.welcome}</h2>
-        <p className="text-xl text-gray-600 max-w-3xl mx-auto">{t.welcomeMsg}</p>
-      </div>
+    <div
+      style={{
+        transform: `scale(${zoomLevel})`,
+        transformOrigin: 'top center',
+        transition: 'transform 0.3s ease-in-out'
+      }}
+      className="p-4"
+    >
+      {/* Header */}
+      <header className="text-center mb-8">
+        <h1 className="text-5xl font-extrabold text-purple-700 mb-4">DigiDost</h1>
+        <p className="text-lg text-gray-600">{t.tagline}</p>
+      </header>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-        {/* Feature Cards */}
-        {[
-          {
-            key: 'bills',
-            icon: CreditCard,
-            label: t.payBills,
-            color: 'bg-red-500',
-            description: 'Pay your utility bills easily'
-          },
-          {
-            key: 'pension',
-            icon: DollarSign,
-            label: t.checkPension,
-            color: 'bg-green-500',
-            description: 'Check your pension status'
-          },
-          {
-            key: 'doctor',
-            icon: Calendar,
-            label: t.bookDoctor,
-            color: 'bg-blue-500',
-            description: 'Book medical appointments'
-          }
-        ].map(({ key, icon: Icon, label, color, description }) => (
-          <button
-            key={key}
-            onClick={() => setCurrentPage(key)}
-            className="bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition-shadow border-2 border-gray-100 hover:border-blue-300 text-left"
-          >
-            <div className={`${color} text-white p-5 rounded-lg w-fit mb-6`}>
-              <Icon size={40} />
+      {/* Services Section */}
+      <section className="bg-white p-8 rounded-xl shadow-lg max-w-5xl mx-auto mb-10">
+        <h2 className="text-3xl font-bold text-gray-800 mb-6">{t.services}</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="bg-purple-50 p-6 rounded-lg shadow flex items-center space-x-4">
+            <CreditCard size={32} className="text-purple-600" />
+            <div>
+              <h3 className="text-xl font-semibold text-purple-700">{t.billPayment}</h3>
+              <p className="text-sm text-gray-500">{t.billDesc}</p>
             </div>
-            <h3 className="text-2xl font-bold text-gray-800 mb-3">{label}</h3>
-            <p className="text-gray-600">{description}</p>
-          </button>
-        ))}
-      </div>
-
-      {/* Upcoming Bills Section */}
-      <section className="bg-white p-8 rounded-xl shadow-lg max-w-5xl mx-auto">
-        <h3 className="text-3xl font-bold text-gray-800 mb-6">Upcoming Bills</h3>
-        <div className="space-y-4">
-          {bills.map(({ id, type, amount, due }) => (
-            <div key={id} className="flex justify-between items-center border-b border-gray-200 pb-3">
-              <div>
-                <p className="text-lg font-semibold text-gray-700">{type}</p>
-                <p className="text-sm text-gray-500">Due Date: {due}</p>
-              </div>
-              <p className="text-lg font-bold text-red-600">{amount}</p>
+          </div>
+          <div className="bg-purple-50 p-6 rounded-lg shadow flex items-center space-x-4">
+            <CalendarDays size={32} className="text-purple-600" />
+            <div>
+              <h3 className="text-xl font-semibold text-purple-700">{t.doctorBooking}</h3>
+              <p className="text-sm text-gray-500">{t.doctorDesc}</p>
             </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Pension Status Section */}
-      <section className="bg-white p-8 rounded-xl shadow-lg max-w-5xl mx-auto">
-        <h3 className="text-3xl font-bold text-gray-800 mb-6">Pension Status</h3>
-        <div className="grid grid-cols-2 gap-8 max-w-md">
-          <div>
-            <p className="text-gray-600">Amount</p>
-            <p className="text-2xl font-bold text-green-700">{pensionData.amount}</p>
           </div>
-          <div>
-            <p className="text-gray-600">Last Payment</p>
-            <p className="text-lg">{pensionData.lastPayment}</p>
-          </div>
-          <div>
-            <p className="text-gray-600">Next Payment</p>
-            <p className="text-lg">{pensionData.nextPayment}</p>
-          </div>
-          <div>
-            <p className="text-gray-600">Status</p>
-            <p className={`text-lg font-semibold ${pensionData.status === 'Active' ? 'text-green-600' : 'text-red-600'}`}>
-              {pensionData.status}
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Available Doctors Section */}
-      <section className="bg-white p-8 rounded-xl shadow-lg max-w-5xl mx-auto">
-        <h3 className="text-3xl font-bold text-gray-800 mb-6">Available Doctors</h3>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {doctors.map(({ id, name, specialty, available }) => (
-            <div key={id} className="border border-gray-200 rounded-lg p-6 shadow-sm hover:shadow-md transition-shadow">
-              <h4 className="text-xl font-semibold text-gray-800">{name}</h4>
-              <p className="text-gray-600 mb-2">{specialty}</p>
-              <p className={`font-medium ${available ? 'text-green-600' : 'text-red-600'}`}>
-                {available ? 'Available' : 'Unavailable'}
-              </p>
+          <div className="bg-purple-50 p-6 rounded-lg shadow flex items-center space-x-4">
+            <MousePointerClick size={32} className="text-purple-600" />
+            <div>
+              <h3 className="text-xl font-semibold text-purple-700">{t.voiceCommand}</h3>
+              <p className="text-sm text-gray-500">{t.voiceDesc}</p>
             </div>
-          ))}
+          </div>
         </div>
       </section>
 
@@ -116,9 +65,7 @@ const HomePage = ({ setCurrentPage, isListening, startListening }) => {
         <div className="flex flex-wrap gap-6">
           <button
             onClick={startListening}
-            className={`flex items-center space-x-3 px-8 py-4 rounded-lg font-semibold transition-colors ${isListening
-              ? 'bg-red-500 text-white'
-              : 'bg-green-500 hover:bg-green-600 text-white'
+            className={`flex items-center space-x-3 px-8 py-4 rounded-lg font-semibold transition-colors ${isListening ? 'bg-red-500 text-white' : 'bg-green-500 hover:bg-green-600 text-white'
               }`}
           >
             {isListening ? <MicOff size={24} /> : <Mic size={24} />}
@@ -133,6 +80,38 @@ const HomePage = ({ setCurrentPage, isListening, startListening }) => {
           </button>
         </div>
       </section>
+
+      {/* Floating Zoom Controls */}
+      <div className="fixed bottom-28 right-6 z-50 flex flex-col items-center gap-3">
+        {/* Zoom Percentage Display */}
+        <div className="bg-white text-gray-800 px-4 py-2 rounded-full shadow text-sm font-medium">
+          {zoomLevel === 1
+            ? '100%'
+            : zoomLevel > 1
+              ? `${Math.round(zoomLevel * 100)}%`
+              : `-${Math.round((1 - zoomLevel) * 100)}%`}
+        </div>
+
+        {/* Zoom In Button */}
+        <button
+          onClick={zoomIn}
+          className="p-4 rounded-full bg-green-500 hover:bg-green-600 text-white shadow-lg flex items-center justify-center"
+          title="Zoom In"
+        >
+          <span className="text-2xl font-bold">+</span>
+        </button>
+
+        {/* Zoom Out Button */}
+        <button
+          onClick={zoomOut}
+          className="p-4 rounded-full bg-red-500 hover:bg-red-600 text-white shadow-lg flex items-center justify-center"
+          title="Zoom Out"
+        >
+          <span className="text-2xl font-bold">−</span>
+        </button>
+      </div>
+
+
     </div>
   );
 };

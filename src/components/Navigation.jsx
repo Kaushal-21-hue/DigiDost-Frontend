@@ -16,14 +16,15 @@ const Navigation = ({ currentPage, setCurrentPage, language, setLanguage, t }) =
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-4 mt-6 md:mt-0">
+        <div className="flex gap-4 mt-6 md:mt-0">
           {[
             { key: 'home', icon: Home, label: t.home },
             { key: 'bills', icon: CreditCard, label: t.billPayments },
             { key: 'pension', icon: DollarSign, label: t.pensionStatus },
             { key: 'doctor', icon: Calendar, label: t.doctorBookings },
             { key: 'voice', icon: Mic, label: t.voiceCommands },
-            { key: 'language', icon: Globe, label: t.languageSettings }
+            { key: 'language', icon: Globe, label: t.languageSettings },
+            { key: 'login', icon: User, label: t.login }
           ].map(({ key, icon: Icon, label }) => (
             <button
               key={key}
